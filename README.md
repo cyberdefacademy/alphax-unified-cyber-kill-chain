@@ -6,6 +6,15 @@ Monolithic War Room for **18-phase Unified Cyber Kill Chain (UCKC)** — Human-i
 
 See **[DOCUMENTATION.md](./DOCUMENTATION.md)** for **full step-by-step: install → login → usage → AI → library → monitoring → themes → Juice Shop test report** (Docker & host paths, 18-phase mapping, API cURL, UI walkthrough, troubleshooting).
 
+## Screenshots
+
+| | | |
+|---|---|---|
+| ![War Room](docs/screenshots/verification/02-war-room.png) | ![Monitoring](docs/screenshots/verification/03-monitoring.png) | ![Analytics](docs/screenshots/verification/04-visual-analytics.png) |
+| War Room — live engagement | Per-phase monitoring | Visual analytics |
+
+*Full walkthrough in the [verification report](docs/VERIFICATION.md).*
+
 ## 30-Second Quick Start (Host Kali)
 ```bash
 cp .env.example .env          # set POSTGRES_PASSWORD, JWT_SECRET
@@ -36,6 +45,7 @@ curl -s -X POST http://localhost:8001/api/v1/engagements -H "Authorization: Bear
 
 ## Docs
 - **Full guide:** [`DOCUMENTATION.md`](./DOCUMENTATION.md) (§1 Architecture … §27 Dev Notes, incl. Juice Shop test report §22)
+- **Verification report:** [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) — clean-clone install, live Juice Shop run, screenshots, the command-assembly fix, troubleshooting and update steps.
 - API Swagger: `http://localhost:8001/docs`  Health: `http://localhost:8001/health`  WS: `ws://localhost:8001/ws/engagements/{id}`
 - 18 phases/tools: `backend/app/killchain_engine.py:64`  Executor: `backend/app/executor.py:35`  AI: `backend/app/ai_assist.py:1`  Library: `backend/app/scripts_library.py:1`
 

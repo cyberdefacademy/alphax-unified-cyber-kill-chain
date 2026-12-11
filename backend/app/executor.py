@@ -52,9 +52,17 @@ def assemble_command(template: str, params: dict | None) -> str:
             safe[k] = sval
         else:
             safe[k] = shlex.quote(sval)
+    # Missing optional parameters (e.g. nmap's `extra`) must render as an
+    # empty string.  The previous behaviour returned the *whole* unformatted
+    # template on the first KeyError, which sent literal `{target}` /
+    # `{scan_type}` tokens to the tool.
+    class _SafeDict(dict):
+        def __missing__(self, key):  # noqa: D401 - dict protocol
+            return ""
+
     try:
-        return template.format(**safe)
-    except KeyError:
+        return template.format_map(_SafeDict(safe))
+    except (KeyError, ValueError):
         return template
 
 # nmap scan-type flags (any explicit choice disables the unprivileged fallback)

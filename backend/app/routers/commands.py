@@ -22,7 +22,19 @@ def build_raw_from_tool(tool_name: str, phase: int, params: dict | None) -> str:
         if params and "target" in params:
             return f"{tool_name} {shlex.quote(str(params['target']))}"
         return tool_name
-    return assemble_for_tool(tool_name, spec.template, params)
+    # Merge the ToolSpec defaults so optional placeholders (nmap's `extra`,
+    # `ports`, …) never reach the shell as literal `{placeholder}` text.
+    supplied = dict(params or {})
+    merged: dict = {}
+    for p in spec.params:
+        if p.name in supplied and supplied[p.name] not in (None, ""):
+            merged[p.name] = supplied[p.name]
+        elif p.default is not None:
+            merged[p.name] = p.default
+    # Preserve any extra keys the caller supplied.
+    for k, v in supplied.items():
+        merged.setdefault(k, v)
+    return assemble_for_tool(tool_name, spec.template, merged)
 
 @router.get("", response_model=list[CommandOut])
 async def list_commands(engagement_id: uuid.UUID, db: AsyncSession = Depends(get_db), user: str = Depends(get_current_user)):
